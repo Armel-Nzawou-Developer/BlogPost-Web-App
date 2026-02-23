@@ -1,0 +1,17 @@
+<%- include("partials/header") %>
+
+
+<!-------------- EDIT POST (FORM) ------------------>
+<div class="content-wrapper">
+
+    <div class="post-form ">
+        <form action="/posts/<%= post.id%>?_method=PUT" method="POST">
+         <input type="text" name="title" value="<%= post.title%>" required>
+         <textarea name="content" required><%= post.content%></textarea>
+         <button id="btn-publish"  type="submit" class=" btn-action" >Update</button>
+        </form>
+      </div>
+
+</div>
+
+<%- include("partials/footer") %>

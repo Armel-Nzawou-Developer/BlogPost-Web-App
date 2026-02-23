@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  font-family: "Lato", sans-serif;
+}
+
+:root {
+  --header-footer-color: #274c52;
+  --initial-color: #ede5e5;
+  --post-text: #696969;
+
+  --btn-new-post: #27ae60;
+  --btn-publish: #29b87a;
+  --btn-cancel: #672727;
+  --btn-view: #282e40;
+  --btn-edit: #1f6171;
+  --btn-delete: #f37150;
+}
+html {
+  
+  scroll-behavior: smooth;
+  background-image: url(/images/blog-backgound.jpg);
+  background-blend-mode: 0.7;
+  background-size: cover; /* Ensures the image covers the element */
+  background-position: center; /* Keeps the image centered */
+  background-repeat: no-repeat; /* Prevents tiling */
+  background-attachment: fixed;
+}
+
+/* ============= CONTENT WRAPPER =================*/
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============= HEADER =================*/
+
+.header {
+  color: var(--initial-color);
+  display: flex;
+  justify-content: space-between;
+  padding: 2.5rem 2.5rem;
+  flex: 100%;
+  background-color: var(--header-footer-color);
+}
+
+/* ============= FORM =================*/
+.post-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 1.5rem 1.5rem;
+  padding: 2rem 2rem;
+  border-radius: 15px;
+  max-width: 800px;
+  flex: 100%;
+  font-weight: 600;
+  color: var(--btn-view);
+  background-color: var(--initial-color);
+  box-shadow: 5px 3px 8px var(--btn-delete);
+}
+.post-form button {
+  margin-top: 15px;
+}
+.post-form > a {
+  margin-top: 15px;
+}
+
+input {
+  border-radius: 5px;
+  height: 40px;
+  margin-top: 20px;
+  width: 100%;
+}
+textarea {
+  border-radius: 5px;
+  height: 115px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* ============= POSTS =================*/
+
+.posts {
+  font-weight: 600;
+  color: var(--btn-view);
+  margin: 1.5rem 1.5rem;
+  padding: 1.5rem 2rem;
+  border-radius: 5px;
+  min-height: 150px;
+  max-width: 600px;
+  width: 100%;
+  opacity: 0.9;
+  background-color: var(--initial-color);
+  box-shadow: 5px 3px 8px var(--btn-view);
+}
+.posts button {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* Define the scroll timeline */
+@scroll-timeline scrollRevealTimeline {
+  source: auto; /* uses the document scroll */
+  orientation: block; /* vertical scrolling */
+  scroll-offsets:
+    start 0px,
+    end 100%;
+}
+
+/* Keyframes for the animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Attach the animation to the scroll timeline */
+.scroll-reveal {
+  animation: fadeSlideUp 1s linear both;
+  animation-timeline: scrollRevealTimeline;
+  animation-range: start 0% end 100%;
+}
+
+.posts p,
+em {
+  font-size: 15px;
+  text-align: justify;
+  color: var(--post-text);
+  margin-top: 35px;
+  margin-bottom: 35px;
+  text-indent: 6%;
+  letter-spacing: -0.1px;
+}
+
+/* ============= BUTTONS =================*/
+
+.btn-new-post {
+  color: var(--initial-color);
+  font-weight: 600;
+  border-radius: 5px;
+  margin: 10px 10px;
+  padding: 10px 20px;
+  border-style: none;
+  cursor: pointer;
+  width: 115px;
+}
+.btn-new-post:hover {
+  box-shadow: 5px 3px 8px var(--btn-delete);
+}
+.btn-action {
+  color: var(--initial-color);
+  font-weight: 600;
+  border-radius: 5px;
+  margin: 5px 10px;
+  padding: 10px 20px;
+  border-style: none;
+  cursor: pointer;
+  width: 80px;
+}
+.btn-action:hover {
+  box-shadow: 5px 3px 8px var(--btn-delete);
+}
+
+#btn-newpost {
+  background-color: var(--btn-new-post);
+}
+#btn-publish {
+  background-color: var(--btn-publish);
+}
+#btn-cancel {
+  background-color: var(--btn-cancel);
+}
+#btn-view {
+  background-color: var(--btn-view);
+}
+#btn-edit {
+  background-color: var(--btn-edit);
+}
+#btn-delete {
+  background-color: var(--btn-delete);
+}
+
+/* ============= FOOTER =================*/
+
+.footer {
+  font-weight: 600;
+  color: var(--initial-color);
+  padding: 0.5rem 1.5rem;
+  background-color: var(--header-footer-color);
+
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.footer a{
+  color: var(--btn-new-post);
+  text-decoration: underline;
+
+}

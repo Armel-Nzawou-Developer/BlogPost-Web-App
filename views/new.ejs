@@ -1,0 +1,17 @@
+<%- include("partials/header") %>
+
+<!-------------- POST FORM ------------------>
+<div class="content-wrapper">
+    <div class="post-form">
+        <form action="/posts" method="POST">
+          <h2>Create new post</h2>
+         <input type="text" name="title" placeholder=" Post title here  -  & your name here" required>
+         <textarea name="content"  placeholder=" Write your content..." required></textarea>
+         <button id="btn-publish"  type="submit" class=" btn-action" >Publish</button>
+         <a href="/" id="btn-cancel" class=" btn-action">Cancel</a>
+        </form>
+
+      </div>
+</div>
+
+<%- include("partials/footer") %>

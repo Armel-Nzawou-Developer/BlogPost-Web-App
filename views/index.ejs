@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+
+
+<!-------------- WELCOME TEXT ------------------>
+
+<% if (posts.length === 0){ %>
+    <div class="content-wrapper">
+        <div class="posts">
+            <h2>| No posts yet.</h2>
+            <div>
+                <p class="scroll-reveal">Feel free to posts your valuable thoughts 😊!</p>
+                <em>NB: For tesing purposes, no data will be saved as no database is used in this version of the application yet.</em>
+           </div>
+           </div>
+    </div>
+<% }%>
+
+
+<!-------------- POSTS ------------------>
+<%posts.forEach(post => { %>
+    <div class="content-wrapper">
+       <div class="posts">
+          <h2><%= post.title %></h2><br/>
+
+          <% let date = new Date() %>
+          <em>Posted On <%= date.toDateString() %></em>
+
+          <p class="scroll-reveal"><%= post.content.substring(0, 100)%>...</p>
+
+           <form action="/posts/<%= post.id%>?_method=DELETE" method="POST">  
+            <a id="btn-view" class=" btn-action" href="/posts/<%= post.id%>">View</a> 
+            <a id="btn-edit" class=" btn-action" href="/posts/<%= post.id%>/edit">Edit</a> 
+            <button type="submit" id="btn-delete"  class="btn-action"> Delete</button>
+           </form>
+         </div>
+    </div>
+     <%}) %>
+
+
+
+<%- include("partials/footer") %>
